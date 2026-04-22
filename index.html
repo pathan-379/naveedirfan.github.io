@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathan Naveed Irfan | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: #e2e8f0;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+}
+
+nav h2 {
+    color: #60a5fa;
+}
+
+nav a {
+    color: #e2e8f0;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.highlight {
+    color: #60a5fa;
+}
+
+#typing {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #cbd5f5;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 22px;
+    margin: 15px 10px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+/* Sections */
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #60a5fa;
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Links */
+.links a {
+    display: inline-block;
+    margin-right: 15px;
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h2>Naveed</h2>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+    <h1>Hi, I'm <span class="highlight">Pathan Naveed Irfan</span></h1>
+    <div id="typing"></div>
+
+    <a class="btn" href="resume.pdf" download>Download Resume</a>
+    <a class="btn" href="#contact">Contact Me</a>
+</div>
+
+<!-- About -->
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+        Computer Science Engineering student passionate about software development and real-world problem solving.
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="card">C Programming</div>
+    <div class="card">Java</div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="card">
+        <h3>Expense Tracker</h3>
+        <p>Tracks daily expenses efficiently.</p>
+    </div>
+
+    <div class="card">
+        <h3>AI Powered Smart Campus Academic Assistance System</h3>
+        <p>AI-based academic support system for students.</p>
+    </div>
+
+    <div class="card">
+        <h3>Vote Management System</h3>
+        <p>Secure voting system for managing elections.</p>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact</h2>
+
+    <div class="card">
+        <p>Email: Pathannaveedkhan379@gmail.com</p>
+
+        <div class="links">
+            <a href="YOUR_GITHUB_LINK" target="_blank">GitHub</a>
+            <a href="YOUR_LINKEDIN_LINK" target="_blank">LinkedIn</a>
+            <a href="YOUR_PORTFOLIO_LINK" target="_blank">Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Pathan Naveed Irfan
+</footer>
+
+<!-- Typing Effect -->
+<script>
+const text = ["CSE Student", "Java Developer", "Problem Solver"];
+let i = 0, j = 0, isDeleting = false;
+
+function type() {
+    const el = document.getElementById("typing");
+    const current = text[i];
+
+    if (!isDeleting) {
+        el.innerHTML = current.substring(0, j++);
+        if (j > current.length) {
+            isDeleting = true;
+            setTimeout(type, 1000);
+            return;
+        }
+    } else {
+        el.innerHTML = current.substring(0, j--);
+        if (j === 0) {
+            isDeleting = false;
+            i = (i + 1) % text.length;
+        }
+    }
+
+    setTimeout(type, 80);
+}
+
+type();
+</script>
+
+</body>
+</html>
